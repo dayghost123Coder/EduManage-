@@ -27,6 +27,34 @@
       </div>
       
       <h2>Main Menu</h2>
+
+      <div class="user-profile">
+        <div class="user-avatar">
+          <img src="assets/icons/admin-avatar.svg" alt="Admin profile">
+        </div>
+        
+        <div class="admin-info">
+          <h3>Administrator</h3>
+          <p>School Admin</p>
+        </div>
+
+        <button class="profile-toggle"
+          aria-label="open profile menu"
+          aria-expanded="false"
+          aria-controls="profileDropdown">
+          <img src="assets/icons/drop-down.svg" alt="">
+        </button>
+
+        <div class="profile-dropdown">
+          <a href="#">
+            <img src="assets/icons/admin-avatar.svg" alt="Profile img">My Profile</a>
+          <a href="#">
+            <img src="assets/icons/settings.svg"> Account Settings</a>
+          <button type="button">
+            <img src="assets/icons/Log-out.svg"> Sign Out</button>
+        </div>
+      </div>
+      
       <!--Navigation links-->
       <nav class="sidebar-nav">
         <!-- Dashboard navigation link -->
@@ -80,23 +108,22 @@
           <img src="assets/icons/menu.svg" alt="" class="menu-icon">
         </button>
         
-        <div class="page-title">
-          <h2>Dashboard Overview</h2>
-          <p>Welcome back! Here's your school overview</p>
-        </div>
-        
-        <div class="user-profile">
-          <div class="user-avatar">A</div>
-          <div>
-            <h3>Administrator</h3>
-            <p>School Admin</p>
-          </div>
+        <div class="user-avatar">
+          <img src="assets/icons/admin-avatar.svg" alt="Administrator">
         </div>
       </header>
       
+      <section class="welcome-section">
+        <div class="welcome-content">
+          <h2>Dashboard Overview</h2>
+          <p>Welcome back! Here's your school overview.</p>
+          <span class="welcome-bar"></span>
+        </div>
+      </section>
+      
       <main class="content">
         <section class="stats-grid">
-          <div class="stat-card">
+          <div class="stat-card total-students">
             <div class="stat-icon students-icon">
               <img src="assets/icons/students.svg" alt="">
             </div>
@@ -104,7 +131,7 @@
             <p>1,250</p>
           </div>
 
-          <div class="stat-card">
+          <div class="stat-card total-teachers">
             <div class="stat-icon teachers-icon">
               <img src="assets/icons/teachers.svg" alt="">
             </div>
@@ -112,7 +139,7 @@
             <p>48</p>
           </div>
 
-          <div class="stat-card">
+          <div class="stat-card total-classes">
             <div class="stat-icon classes-icon">
               <img src="assets/icons/classes.svg" alt="">
             </div>
@@ -120,7 +147,7 @@
             <p>24</p>
           </div>
 
-          <div class="stat-card">
+          <div class="stat-card attendance">
             <div class="stat-icon attendance-icon">
               <img src="assets/icons/attendance.svg" alt="">
             </div>
