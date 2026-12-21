@@ -9,17 +9,17 @@
   <link rel="stylesheet" href="CSS/style.css">
   <link rel="stylesheet" href="CSS/students.css">
 </head>
-  
+
 <body>
   <div class="app">
     <div class="sidebar-overlay"></div>
-    
+
     <aside class="sidebar">
       <div class="brand-topbar">
         <div class="brand-icon">
           <img src="assets/images/edumanage_logo.png" alt="">
         </div>
-        
+
         <button class="sidebar-close" aria-label="Close navigation">
            <img src="assets/icons/close.svg" alt="">
         </button>
@@ -31,7 +31,7 @@
         <div class="user-avatar">
           <img src="assets/icons/admin-avatar.svg" alt="Admin profile">
         </div>
-        
+
         <div class="admin-info">
           <h3>Administrator</h3>
           <p>School Admin</p>
@@ -48,12 +48,12 @@
           <a href="#">
             <img src="assets/icons/admin-avatar.svg" alt="Profile img">My Profile</a>
           <a href="#">
-            <img src="assets/icons/settings.svg"> Account Settings</a>
+            <img src="assets/icons/settings.svg" alt=""> Account Settings</a>
           <button type="button">
-            <img src="assets/icons/Log-out.svg"> Sign Out</button>
+            <img src="assets/icons/Log-out.svg" alt=""> Sign Out</button>
         </div>
       </div>
-      
+
       <!--Navigation links-->
       <nav class="sidebar-nav">
         <!-- Dashboard navigation link -->
@@ -97,16 +97,16 @@
           <img src="assets/icons/settings.svg" alt="">
           <span>Settings</span>
         </a>
-      </nav>  
+      </nav>
     </aside>
-    
+
     <div class="main-area">
       <header class="topbar">
-        <button class="menu-toggle" 
+        <button class="menu-toggle"
           aria-label="Open navigation">
           <img src="assets/icons/menu.svg" alt="" class="menu-icon">
         </button>
-        
+
         <div class="user-avatar">
           <img src="assets/icons/admin-avatar.svg" alt="Administrator">
         </div>
@@ -119,14 +119,14 @@
           <span class="welcome-bar"></span>
         </div>
       </section>
-      
+
       <main class="content">
-        <section class="students-header">        
+        <section class="students-header">
           <div class="page-heading">
             <h2> Student Management </h2>
             <p> View, register, and manage student records </p>
           </div>
-          <button 
+          <button
             type="button"
             class="add-btn">
             + Register Student
@@ -144,28 +144,28 @@
 
               <div class="stat-info">
                 <h3>Total Students</h3>
-                <p>1,250</p>
-              </div>  
+                <p id="totalStudents">1,250</p>
+              </div>
             </div>
-            
+
             <div class="stat-card">
               <div class="stat-icon active-students">
-                <img src="assets/icons/active-students.svg" 
+                <img src="assets/icons/active-students.svg"
                   alt="Active students">
               </div>
-              
+
               <div class="stat-info">
                 <h3> Active Students</h3>
                 <p>1,180</p>
               </div>
             </div>
-            
+
             <div class="stat-card">
               <div class="stat-icon inactive-students">
                 <img src="assets/icons/inactive-students.svg"
                   alt="Inactive students">
               </div>
-              
+
               <div class="stat-info">
                 <h3>Inactive Students</h3>
                 <p>70</p>
@@ -173,11 +173,11 @@
             </div>
           </div>
         </section>
-        
+
         <section class="students-toolbar">
           <div class="search-wrap">
             <img src="assets/icons/search.svg" alt="">
-            <input   
+            <input
               type="text"
               placeholder="Search student by ID or Name">
           </div>
@@ -219,7 +219,7 @@
 
                   <button type="button"  aria-label="Delete student">
                     <img src="assets/icons/delete.svg" alt="">
-                  </button>                  
+                  </button>
                 </td>
               </tr>
             </tbody>
@@ -249,7 +249,7 @@
               <button type="button" aria-label="Close registration form">
                 <img src="assets/icons/close-modal.svg" alt="">
               </button>
-            </div>   
+            </div>
 
             <section class="form-section">
               <h2>Personal Information</h2>
@@ -289,14 +289,53 @@
               </div>
 
               <div class="form-group">
-                <label for="dateOfBirth">Date of Birth</label>
-                <input
-                  required
-                  type="date"
-                  id="dateOfBirth"
-                  name="dateOfBirth">
+                <div
+                  class="date-of-birth">
+                  <label for="dateOfBirth">Date of Birth</label>
+                  <input
+                    readonly
+                    type="text"
+                    id="dateOfBirth"
+                    name="dateOfBirth"
+                    placeholder="Select Date of Birth">
+                </div>
+
+                <div
+                  class="date-picker"
+                  id="datePicker">
+                  <div class="date-picker-columns">
+                  <div class="dob">
+                    <h3>Day</h3>
+                    <div class="day-list"
+                      id="dayList"></div>
+                  </div>
+
+                  <div class="dob">
+                    <h3>Month</h3>
+                    <div class="month-list"
+                      id="monthList"></div>
+                  </div>
+
+                  <div class="dob">
+                    <h3>Year</h3>
+                    <div class="year-list"
+                      id="yearList"></div>
+                  </div>
+                  </div>
+
+                  <div class="date-picker-actions">
+                    <button
+                      type="button"
+                      id="cancelDate"
+                      class="cancel-date">Cancel</button>
+                    <button
+                      type="button"
+                      id="applyDate"
+                      class="apply-date">Apply</button>
+                  </div>
+                </div>
               </div>
-              
+
               <div class="form-group">
                 <label for="gender">Gender</label>
                 <select
@@ -317,7 +356,7 @@
               <h2>Academic Information</h2>
               <div class="form-group">
                 <label for="studentId">Student ID</label>
-                <input 
+                <input
                   type="text"
                   readonly
                   id="studentId"
@@ -383,7 +422,7 @@
             </section>
 
             <section class="form-section">
-              <h2>Parent/Guardian information</h2>   
+              <h2>Parent/Guardian information</h2>
               <div class="form-group">
                 <label for="guardianName">Parent/Guardian Full Name</label>
                 <input
@@ -424,7 +463,7 @@
                   name="guardianPhone"
                   minlength="10"
                   maxlength="15"
-                  placeholder="e.g. 0535157192">
+                  placeholder="Phone (053 XXX XXXX)">
               </div>
 
               <div class="form-group">
@@ -437,7 +476,7 @@
               </div>
 
               <div class="form-group">
-                <label 
+                <label
                   for="guardianAddress">Residential Address</label>
                 <textarea
                   required
@@ -447,9 +486,9 @@
                   placeholder="Enter house number (if available), area/community, town and region"></textarea>
               </div>
             </section>
-           
+
               <div class="form-actions">
-                <button 
+                <button
                   type="button"
                   class="close-btn">Cancel</button>
                 <button
@@ -462,6 +501,7 @@
     </div>
   </div>
   <script src="JS/script.js"></script>
-  <script src="JS/students.js"></script>
+  <script src="JS/students.js"
+    defer></script>
 </body>
 </html>
