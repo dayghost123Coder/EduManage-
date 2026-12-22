@@ -35,10 +35,19 @@ const monthNames = [
   "December"
 ];
 
-// Functions
+const admissionDateInput = document.querySelector("#admissionDate");
+
+
+// Functions 
 function openModalOverlay(){
   modalOverlay.classList.add("active");
   studentIdInput.value = `STU${String(students.length + 1).padStart(3, "0")}`
+
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+  admissionDateInput.value = `${year}-${month}-${day}`;
 }
 
 function closeModalOverlay(){
@@ -85,7 +94,7 @@ function openDatePicker() {
   selectedYear = selectedYear || today.getFullYear();
 
   updateDays();
-
+  
   highlight(monthList, selectedMonth);
   highlight(yearList, selectedYear);
 }
@@ -152,7 +161,7 @@ function makeSelectDate(list){
         return;
       }
     }
-
+   
     list.querySelectorAll(".date-item").forEach(
       remove => remove.classList.remove("active"));
     item.classList.add("active");
@@ -179,11 +188,11 @@ applyDateBtn.addEventListener("click", function(){
   if (!selectedDay || !selectedMonth || !selectedYear){
   return;
   }
-
+  
   const selectedDate = [
    selectedDay,
    selectedMonth,
-   selectedYear
+   selectedYear 
 ];
   const fullDate = selectedDate.join(" ");
   dateOfBirthInput.value = fullDate;
@@ -198,11 +207,11 @@ function handleCancelDate(){
   if (dateOfBirthInput.value !== ""){
     const appliedDate = dateOfBirthInput.value.split(" ")
     selectedDay = appliedDate[0];
-    selectedMonth = appliedDate[1];
+    selectedMonth = appliedDate[1]; 
     selectedYear = appliedDate[2];
   }else{
     const today = new Date();
-
+    
     selectedDay = today.getDate();
     selectedMonth = monthNames[today.getMonth()];
     selectedYear = today.getFullYear();
@@ -227,7 +236,7 @@ function getDaysInMonth(month, year){
       return 28;
     }
   }
-  else if (month === "April" || month === "June" ||
+  else if (month === "April" || month === "June" || 
     month === "September" || month === "November"){
     return 30;
   }else{
@@ -253,11 +262,11 @@ function updateDays(){
     });
   }
   if (selectedDay !== ""){
-    if (Number(selectedYear) === today.getFullYear() &&
+    if (Number(selectedYear) === today.getFullYear() && 
         monthNames.indexOf(selectedMonth) === today.getMonth() &&
         Number(selectedDay) >  today.getDate()){
       selectedDay = "";
-
+      
     }else{
       highlight(dayList, selectedDay);
       }
@@ -282,7 +291,7 @@ function handleFormSubmit(event){
   const admissionDate = formData.get("admissionDate");
   const academicYear = formData.get("academicYear");
 
-  /* Parent/Guardian Information */
+  /* Parent/Guardian Information */  
   const guardianName = formData.get("guardianName");
   const relationship = formData.get("relationship");
   const guardianPhone = formData.get("guardianPhone");
@@ -290,25 +299,26 @@ function handleFormSubmit(event){
   const guardianAddress = formData.get("guardianAddress");
 
   const student = {
-    firstName,
+    firstName, 
     middleName,
-    lastName,
-    dateOfBirth,
+    lastName, 
+    dateOfBirth, 
     gender,
 
     studentId,
-    schoolLevel,
+    schoolLevel, 
     studentClass,
-    admissionDate,
+    admissionDate, 
     academicYear,
 
-    guardianName,
-    relationship,
-    guardianPhone,
-    guardianEmail,
+    guardianName, 
+    relationship, 
+    guardianPhone, 
+    guardianEmail, 
     guardianAddress,
   }
   students.push(student);
+  
   const nameParts= [
     firstName,
     middleName,
@@ -343,7 +353,7 @@ function handleFormSubmit(event){
   viewIcon.src = "assets/icons/view.svg";
   viewIcon.alt = "View student";
   viewBtn.appendChild(viewIcon);
-
+  
   const editBtn = document.createElement("button");
   editBtn.className = "edit-btn";
   editBtn.type = "button";
@@ -351,7 +361,7 @@ function handleFormSubmit(event){
   editIcon.src = "assets/icons/edit.svg";
   editIcon.alt = "Edit student";
   editBtn.appendChild(editIcon);
-
+  
   const deleteBtn = document.createElement("button");
   deleteBtn.className = "delete-btn";
   deleteBtn.type = "button";
@@ -359,7 +369,7 @@ function handleFormSubmit(event){
   deleteIcon.src = "assets/icons/delete.svg";
   deleteIcon.alt = "Delete student";
   deleteBtn.appendChild(deleteIcon);
-
+ 
   actionCell.appendChild(viewBtn);
   actionCell.appendChild(editBtn);
   actionCell.appendChild(deleteBtn);
